@@ -33,14 +33,14 @@ type Device struct {
 }
 
 type Verification struct {
-	Date           string  `json:"date"`
-	ValidUntil     string  `json:"valid_until"`
-	Result         string  `json:"result"`
-	ProtocolNumber string  `json:"protocol_number"`
-	Organization   string  `json:"organization"`
-	Comment        string  `json:"comment"`
-	DocumentUrl    string  `json:"document_url"`
-	Price          float64 `json:"price"`
+	Date           string `json:"date"`
+	ValidUntil     string `json:"valid_until"`
+	Result         string `json:"result"`
+	ProtocolNumber string `json:"protocol_number"`
+	Organization   string `json:"organization"`
+	Comment        string `json:"comment"`
+	DocumentUrl    string `json:"document_url"`
+	Price          int    `json:"price"`
 }
 
 func getString(row []string, index int) string {
@@ -65,7 +65,7 @@ func getVerifications(row []string, start int) []Verification {
 			v.ValidUntil = dataVerification[2]
 			v.ProtocolNumber = dataVerification[0]
 			v.Organization = getString(row, i+1)
-			v.Price, _ = strconv.ParseFloat(getString(row, i+2), 64)
+			v.Price, _ = strconv.Atoi(getString(row, i+2))
 			verifications = append(verifications, v)
 		}
 
